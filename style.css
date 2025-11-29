@@ -1,0 +1,82 @@
+:root{
+  --bg: #f3f6f9;
+  --card: #ffffff;
+  --muted: #666;
+  --accent: #4caf50;
+  --danger: #e03131;
+  --glass: rgba(255,255,255,0.7);
+  --shadow: 0 8px 24px rgba(12,20,60,0.08);
+  --radius: 12px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+  background:linear-gradient(180deg,#eef2f3,#fdfbfb);
+  color:#222;
+  min-height:100vh;
+}
+.app{display:flex;gap:20px;padding:20px;max-width:1100px;margin:auto}
+.left{width:260px}
+.right{flex:1}
+
+.panel{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow);margin-bottom:16px}
+.hidden{display:none}
+h1,h2,h3{margin:0 0 8px 0}
+.small{font-size:13px;color:var(--muted)}
+.bold{font-weight:600}
+.row{display:flex;gap:8px;align-items:center}
+.muted{opacity:0.8}
+.card{background:var(--card);padding:14px;border-radius:12px;box-shadow:var(--shadow);margin-bottom:12px}
+.addCard input, .addCard textarea, .addCard select{width:100%;padding:8px;border-radius:8px;border:1px solid #e6e6e6;margin-bottom:8px}
+.addCard textarea{min-height:64px;resize:vertical;padding:10px}
+.addCard .row input[type=date]{width:40%}
+.addCard .row select{width:30%}
+button{padding:8px 10px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+button.muted{background:#8aa0a1}
+button.danger{background:var(--danger)}
+button.small{padding:6px 8px;font-size:12px}
+.left .profileTop{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.avatar{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#6a8ff0,#9be7c4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px}
+.stats{display:flex;gap:12px;justify-content:space-between;padding:10px;background:#fbfbfb;border-radius:8px;margin-bottom:12px}
+.stats div{display:flex;flex-direction:column;align-items:flex-start}
+.stats span{font-weight:700;font-size:18px}
+.nav{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.nav button{background:transparent;color:#333;border:1px solid #eee;text-align:left;padding:10px;border-radius:8px}
+.nav button.active{background:linear-gradient(90deg,#4caf50,#2ab673);color:#fff;border:0}
+.bottomControls{display:flex;gap:8px;align-items:center;justify-content:space-between;padding-top:8px}
+.switch{position:relative;display:inline-block;width:44px;height:24px}
+.switch input{display:none}
+.slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#ccc;border-radius:24px;transition:.2s}
+.slider:before{content:'';position:absolute;height:18px;width:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked + .slider{background:linear-gradient(90deg,#333,#555)}
+.switch input:checked + .slider:before{transform:translateX(20px)}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.headerActions{display:flex;gap:8px;align-items:center}
+.headerActions input, .headerActions select{padding:8px;border-radius:8px;border:1px solid #eee}
+.taskSections{display:flex;gap:16px}
+.taskList{list-style:none;padding:0;margin:8px 0}
+.taskItem{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;background:#f8fafc;margin-bottom:8px;align-items:center}
+.taskItem .left{width:30px}
+.taskItem .center{flex:1}
+.taskItem .title{font-weight:600}
+.taskItem .meta{font-size:12px;color:var(--muted)}
+.taskItem .notes{font-size:13px;color:#444;margin-top:6px}
+.taskItem .right{display:flex;gap:6px;align-items:center}
+.taskItem .priority{padding:4px 6px;border-radius:8px;font-size:12px}
+.priority.Low{background:#e6f4ea;color:#2e7d32}
+.priority.Medium{background:#fff3cd;color:#856404}
+.priority.High{background:#ffeaea;color:#b91c1c}
+
+.calendarGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.calendarCell{min-height:72px;padding:6px;border-radius:8px;background:#fff;border:1px solid #f0f0f0;display:flex;flex-direction:column}
+.calendarCell .dateNum{font-size:12px;color:var(--muted)}
+.calendarCell .events{flex:1;margin-top:6px;overflow:auto}
+.subtasks{list-style:none;padding:0;margin:6px 0}
+.subtasks li{background:#fff;padding:6px;border-radius:6px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;border:1px solid #f0f0f0}
+.view{display:block}
+@media (max-width:880px){
+  .app{flex-direction:column;padding:12px}
+  .left{width:100%}
+  .taskSections{flex-direction:column}
+}

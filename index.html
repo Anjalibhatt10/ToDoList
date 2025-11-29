@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Advanced To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- LEFT PANE: AUTH / PROFILE / NAV -->
+    <aside class="left">
+      <div id="authBox">
+        <!-- LOGIN -->
+        <div id="loginPanel" class="panel">
+          <h2>Login</h2>
+          <input id="loginUser" placeholder="Username" />
+          <input id="loginPass" placeholder="Password" type="password" />
+          <button id="loginBtn">Login</button>
+          <p class="small">No account? <a id="toRegister" href="#">Register</a></p>
+        </div>
+
+        <!-- REGISTER -->
+        <div id="registerPanel" class="panel hidden">
+          <h2>Register</h2>
+          <input id="regUser" placeholder="Username" />
+          <input id="regPass" placeholder="Password" type="password" />
+          <button id="regBtn">Create account</button>
+          <p class="small">Have account? <a id="toLogin" href="#">Login</a></p>
+        </div>
+      </div>
+
+      <!-- PROFILE & NAV (after login) -->
+      <div id="profileBox" class="panel hidden">
+        <div class="profileTop">
+          <div class="avatar" id="avatar">A</div>
+          <div>
+            <div id="profileName" class="bold">User</div>
+            <div class="small" id="profileEmail">local user</div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div>Total<span id="statTotal">0</span></div>
+          <div>Done<span id="statDone">0</span></div>
+        </div>
+
+        <nav class="nav">
+          <button id="navTodo" class="active">To-Do</button>
+          <button id="navCalendar">Calendar</button>
+          <button id="navExport">Export / Import</button>
+          <button id="navProfile">Profile</button>
+        </nav>
+
+        <div class="bottomControls">
+          <label class="switch">
+            <input id="themeToggle" type="checkbox">
+            <span class="slider"></span>
+          </label>
+          <small>Dark mode</small>
+          <button id="logoutBtn" class="danger">Logout</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANE: MAIN -->
+    <main class="right">
+      <!-- DASHBOARD HEADER -->
+      <header class="header">
+        <div>
+          <h1 id="mainTitle">To-Do List</h1>
+          <p class="small" id="welcomeMsg">Complete tasks, stay organized.</p>
+        </div>
+        <div class="headerActions">
+          <input id="searchInput" placeholder="Search tasks..." />
+          <select id="filterCategory">
+            <option value="All">All Categories</option>
+            <option>Work</option>
+            <option>Personal</option>
+            <option>Study</option>
+            <option>Other</option>
+          </select>
+          <select id="filterDate">
+            <option value="All">All Dates</option>
+            <option value="Today">Today</option>
+            <option value="Week">This Week</option>
+            <option value="Month">This Month</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- TODO VIEW -->
+      <section id="todoView" class="view">
+        <div class="card addCard">
+          <h3>Add / Edit Task</h3>
+          <input id="taskTitle" placeholder="Task title" />
+          <textarea id="taskNotes" placeholder="Notes (optional)"></textarea>
+          <div class="row">
+            <input id="taskDate" type="date" />
+            <select id="taskCategory">
+              <option>Work</option><option>Personal</option><option>Study</option><option>Other</option>
+            </select>
+            <select id="taskPriority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <div class="subtasksBox">
+            <h4>Subtasks</h4>
+            <div class="row">
+              <input id="subtaskInput" placeholder="Add subtask and press +"/>
+              <button id="addSubtaskBtn">+</button>
+            </div>
+            <ul id="subtaskList" class="subtasks"></ul>
+          </div>
+
+          <div class="row">
+            <button id="saveTaskBtn">Save Task</button>
+            <button id="clearFormBtn" class="muted">Clear</button>
+          </div>
+        </div>
+
+        <div class="card listCard">
+          <h3>Tasks</h3>
+          <div id="filtersRow" class="small muted">
+            Showing: <span id="showing"></span>
+          </div>
+
+          <div class="taskSections">
+            <div>
+              <h4>Pending</h4>
+              <ul id="pendingList" class="taskList"></ul>
+            </div>
+            <div>
+              <h4>Completed</h4>
+              <ul id="completedList" class="taskList"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALENDAR VIEW -->
+      <section id="calendarView" class="view hidden">
+        <div class="card">
+          <h3>Calendar</h3>
+          <div class="calHeader row">
+            <button id="prevMonth">&lt;</button>
+            <div id="calMonth" class="bold"></div>
+            <button id="nextMonth">&gt;</button>
+          </div>
+          <div id="calendarGrid" class="calendarGrid"></div>
+        </div>
+
+        <div class="card">
+          <h3>Tasks on selected date</h3>
+          <ul id="calendarTasks" class="taskList"></ul>
+        </div>
+      </section>
+
+      <!-- EXPORT / PROFILE -->
+      <section id="exportView" class="view hidden">
+        <div class="card">
+          <h3>Export / Import</h3>
+          <div class="row">
+            <button id="exportJSON">Export JSON</button>
+            <button id="exportCSV" class="muted">Export CSV</button>
+            <input id="importFile" type="file" accept=".json" />
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Analytics</h3>
+          <canvas id="chart" width="400" height="150"></canvas>
+        </div>
+      </section>
+
+      <section id="profileView" class="view hidden">
+        <div class="card">
+          <h3>Profile</h3>
+          <p><strong>Username:</strong> <span id="profileUser"></span></p>
+          <p><strong>Total tasks:</strong> <span id="profileTotal"></span></p>
+          <p><strong>Completed:</strong> <span id="profileCompleted"></span></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="taskTemplate">
+    <li class="taskItem">
+      <div class="left">
+        <input type="checkbox" class="taskToggle" />
+      </div>
+      <div class="center">
+        <div class="title"></div>
+        <div class="meta small muted"></div>
+        <div class="notes small"></div>
+      </div>
+      <div class="right">
+        <button class="edit small">Edit</button>
+        <button class="delete small danger">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
